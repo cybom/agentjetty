@@ -2,13 +2,15 @@
 
 **把一次错答变成测试，让模型尝试改进，再检查以前答对的题有没有答错。**
 
-[**立即体验 →**](https://cybom.github.io/agentjetty/#zh) · [English](README.md) · [模型与接口](docs/connect.md) · [实验原理](docs/engineering.md) · [MIT](LICENSE)
+[**立即体验 →**](https://cybom.github.io/agentjetty/#zh) · [English](README.md) · [模型与接口](docs/connect.md) · [实验原理](docs/engineering.md) · [五款工具与联动示例](https://cybom.github.io/agentjetty/collection/#zh) · [MIT](LICENSE)
 
 一个可以在本机长期运行的 AI 应用工作台。支持工单分流、基于资料的问答、结构化信息提取。可以直接编辑应用、收集错例、对比提示词和检索方案、验收候选版本，再通过本地 API 使用。工作台、实验队列和 SQLite 数据库由同一个 Node.js 进程管理。
 
 [![实验室逐条对照两版预测，显示学习集、验收集、关键错误与发布检查。](docs/workspace.png)](https://cybom.github.io/agentjetty/#zh)
 
 ## 为什么 91.7% 仍然不能发布
+
+可以下载[中文工单样例的评测报告](docs/collection/scorecard.json)，在 [DataGlint](https://cybom.github.io/dataglint/#zh) 打开并查看看板，分别核对学习集与留出集。完整步骤和下载入口见[联动示例](https://cybom.github.io/agentjetty/collection/#zh)。
 
 <img src="docs/mobile.png" alt="手机端显示三条修复、一条退步，发布被拦截" width="235" align="right">
 

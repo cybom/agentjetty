@@ -2,7 +2,7 @@
 
 **Turn a bad AI answer into a test. Let the model try a fix. Ship it only if the old answers still work.**
 
-[**Try the studio →**](https://cybom.github.io/agentjetty/) · [简体中文](README.zh-CN.md) · [Run a model](docs/connect.md) · [How experiments work](docs/engineering.md) · [MIT](LICENSE)
+[**Try the studio →**](https://cybom.github.io/agentjetty/) · [简体中文](README.zh-CN.md) · [Run a model](docs/connect.md) · [How experiments work](docs/engineering.md) · [Five AI tools & two walkthroughs](https://cybom.github.io/agentjetty/collection/#en) · [MIT](LICENSE)
 
 AgentJetty is a self-hosted studio for AI classification, knowledge assistants and JSON extraction. Build a small AI app, inspect its mistakes, compare prompts and retrieval strategies, then publish a checked version behind a local API. A single Node.js process serves the UI, experiment queue and SQLite database.
 
@@ -59,6 +59,8 @@ The built-in engine is a sparse text classifier and extractive search engine. Co
 node bin/agentjetty.ts check examples/support.json --optimize
 node bin/agentjetty.ts check examples/support.zh-CN.json --optimize --json
 ```
+
+Open [the example scorecard](docs/collection/scorecard.json) in [DataGlint](https://cybom.github.io/dataglint/#en) to compare learning and holdout results on separate charts. The [interactive collection](https://cybom.github.io/agentjetty/collection/#en) includes both the download and a walkthrough.
 
 The second command intentionally exits **1**. A passing gate returns **0** and a configuration or inference error returns **2**. The scorecard omits raw requests and answers. Run `node bin/agentjetty.ts --help` for model and coach options. Connect a client with [examples/client.py](examples/client.py).
 

@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' https://cybom.github.io; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="description" content="Five open-source AI tools by cybom. Explore model evaluation, explainable analytics, source checking, active recall and code review with no account required.">
+<meta name="theme-color" content="#f8f6ef">
+<title>cybom / Open-source AI tools</title>
+<link rel="stylesheet" href="style.css">
+<script src="gallery.js" defer></script>
+</head>
+<body>
+<header><div class="wrap flex">
+  <a class="word" href="https://github.com/cybom"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" fill="#22302c" rx="10"/><path fill="none" stroke="#d7fc79" stroke-width="3" d="M17 7Q5 8 7 20T23 27M25 10L14 21M16 10H25V19"/></svg>cybom</a>
+  <nav><a href="#examples" data-en="Workflows" data-zh="联动案例">Workflows</a><button id="lang">中文</button></nav>
+</div></header>
+<main class="wrap">
+  <div class="intro">
+    <div><span class="over" data-en="Open source / MIT" data-zh="开源作品集 / MIT">Open source / MIT</span>
+      <h1 data-en="Five AI tools you can inspect." data-zh="五款可追溯的 AI 工具">Five AI tools you can inspect.</h1>
+    </div>
+    <p data-en="Open a working example. Check a decision against the records behind it. Take the code home." data-zh="从一条错答、一张图表或一段引文开始，查清结果从何而来。五款工具都能在线体验，也能下载到本地。">Open a working example. Check a decision against the records behind it. Take the code home.</p>
+  </div>
+  <section class="gallery" aria-label="Products">
+    <div id="products"></div>
+    <div class="feature" id="feature" aria-live="polite">
+      <div class="copy">
+        <div class="flex"><span class="label" id="category"></span><a id="repo" href="https://github.com/cybom/agentjetty">GitHub ↗</a></div>
+        <h2 id="project">AgentJetty</h2><p id="pitch"></p>
+        <div class="actions"><a id="demo" class="action" href="https://cybom.github.io/agentjetty/" data-en="Open demo ↗" data-zh="在线体验 ↗">Open demo ↗</a>
+          <a id="guide" data-en="Read the guide" data-zh="中文文档">Read the guide</a></div>
+      </div>
+      <a id="preview" target="_blank" rel="noreferrer"><img id="screen" alt="AgentJetty" width="1440" height="940"></a>
+    </div>
+  </section>
+  <div class="note">
+    <p data-en="Demos use fictional data. No sign-in or API key needed. Direct model connections require a separate local setup." data-zh="演示使用虚构数据，免登录、无需 API 密钥。直连模型需在本机另行配置。">Demos use fictional data. No sign-in or API key needed. Direct model connections require a separate local setup.</p>
+    <a id="check" target="_blank" rel="noreferrer" data-en="See project checks ↗" data-zh="查看自动化检查 ↗">See project checks ↗</a>
+  </div>
+  <section id="examples">
+    <span class="over" data-en="Two hands-on workflows" data-zh="两个可以复现的案例">Two hands-on workflows</span>
+    <h2 data-en="Take one result into the next tool." data-zh="把一款工具的结果交给下一款">Take one result into the next tool.</h2>
+    <div class="pair">
+      <article>
+        <div class="route">AgentJetty <span>→</span> DataGlint</div>
+        <h3 data-en="Would you ship at 11 out of 12?" data-zh="答对 11 道题，为什么还不能上线？">Would you ship at 11 out of 12?</h3>
+        <p data-en="A candidate fixes three errors but breaks a refund decision. The release gate catches the regression, even as holdout accuracy rises from 75% to 91.7%." data-zh="候选版本修正三道错题，却把一条退款请求判错了。留出集正确率从 75% 提升到约 91.7%，这次退步仍然触发了发布拦截。"></p>
+        <ol>
+          <li data-en="Download the scorecard made by the Chinese support example." data-zh="下载用中文工单样例实际运行得到的评测报告。"></li>
+          <li data-en="Open it in DataGlint with Open file. Open Board to compare the learning and holdout views separately." data-zh="进入 DataGlint，点“打开文件”导入，再到“看板”分别核对学习集和留出集。"></li>
+        </ol>
+        <div class="actions"><a class="action" href="scorecard.json" download data-en="Scorecard ↓" data-zh="下载评测报告 ↓">Scorecard ↓</a><a data-go="dataglint">DataGlint ↗</a></div>
+        <details><summary data-en="Reproduce in AgentJetty" data-zh="在 AgentJetty 中复现">Reproduce in AgentJetty</summary>
+        <code>node bin/agentjetty.ts check examples/support.zh-CN.json --optimize --json</code>
+        <small data-en="Run inside the cloned repository. Exit 1 is the expected gate rejection. Runtime timings can vary." data-zh="在克隆的仓库内执行。退出码 1 对应预期的拦截。耗时会因机器而异。"></small>
+        </details>
+      </article>
+      <article>
+        <div class="route">Citewake <span>→</span> RecallMint</div>
+        <h3 data-en="Did you memorize the old timetable?" data-zh="你记住的还是旧版时刻表吗？">Did you memorize the old timetable?</h3>
+        <p data-en="A ferry now leaves every 30 minutes. An old answer says 20. Use one notebook to find the outdated quote, then study the corrected version." data-zh="渡轮班次从每 20 分钟一班调整成每 30 分钟一班。找出仍在引用旧时刻表的回答，再把新版变成一道复习题。"></p>
+        <ol>
+          <li data-en="Check the ferry example in Citewake. Download its notebook here." data-zh="在 Citewake 打开渡轮示例，核对新旧引文，下载下方笔记本。"></li>
+          <li data-en="In RecallMint, choose Add notes → Import from Citewake. Pick Summer timetable and Draft locally. Review the 30-minute card before saving." data-zh="在 RecallMint 点“导入笔记 → 从 Citewake 导入”，选择“夏季时刻表”，点“本地制卡”，保存前核对 30 分钟那道题。"></li>
+        </ol>
+        <div class="actions"><a class="action" id="notebook" href="ferry-en.json" download data-en="Notebook ↓" data-zh="下载笔记本 ↓">Notebook ↓</a><a data-go="citewake">Citewake ↗</a><a data-go="recallmint">RecallMint ↗</a></div>
+        <small data-en="Only the current source text crosses over. Claims and old versions are left out." data-zh="只导入当前原文，忽略待核查的结论与旧版本。"></small>
+      </article>
+    </div>
+  </section>
+</main>
+<footer class="wrap flex"><b>cybom / MIT</b><a href="https://github.com/cybom?tab=repositories" data-en="All repositories ↗" data-zh="全部仓库 ↗">All repositories ↗</a></footer>
+<noscript><a href="https://github.com/cybom">Open the repositories on GitHub</a></noscript>
+</body></html>

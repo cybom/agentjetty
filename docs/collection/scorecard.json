@@ -1,0 +1,231 @@
+{
+  "format": "agentjetty/scorecard-v1",
+  "status": "complete",
+  "threshold": 83,
+  "selected": "examples",
+  "learningCases": 20,
+  "holdoutCases": 12,
+  "variants": [
+    {
+      "strategy": "baseline",
+      "learn": {
+        "total": 20,
+        "passed": 13,
+        "criticalFailures": 0,
+        "rate": 0.65,
+        "meanMs": 0.3350000000000001,
+        "measured": 0,
+        "tokens": 0
+      },
+      "holdout": {
+        "total": 12,
+        "passed": 9,
+        "criticalFailures": 0,
+        "rate": 0.75,
+        "meanMs": 0.008333333333333333,
+        "measured": 0,
+        "tokens": 0
+      },
+      "failed": [
+        {
+          "position": 4,
+          "reasons": [
+            "exact"
+          ]
+        },
+        {
+          "position": 8,
+          "reasons": [
+            "exact"
+          ]
+        },
+        {
+          "position": 10,
+          "reasons": [
+            "exact"
+          ]
+        },
+        {
+          "position": 11,
+          "reasons": [
+            "exact"
+          ]
+        },
+        {
+          "position": 16,
+          "reasons": [
+            "exact"
+          ]
+        },
+        {
+          "position": 17,
+          "reasons": [
+            "exact"
+          ]
+        },
+        {
+          "position": 18,
+          "reasons": [
+            "exact"
+          ]
+        },
+        {
+          "position": 26,
+          "reasons": [
+            "exact"
+          ]
+        },
+        {
+          "position": 28,
+          "reasons": [
+            "exact"
+          ]
+        },
+        {
+          "position": 30,
+          "reasons": [
+            "exact"
+          ]
+        }
+      ]
+    },
+    {
+      "strategy": "examples",
+      "learn": {
+        "total": 20,
+        "passed": 14,
+        "criticalFailures": 0,
+        "rate": 0.7,
+        "meanMs": 0.36499999999999994,
+        "measured": 0,
+        "tokens": 0
+      },
+      "holdout": {
+        "total": 12,
+        "passed": 11,
+        "criticalFailures": 0,
+        "rate": 0.9166666666666666,
+        "meanMs": 0.041666666666666664,
+        "measured": 0,
+        "tokens": 0
+      },
+      "failed": [
+        {
+          "position": 3,
+          "reasons": [
+            "exact"
+          ]
+        },
+        {
+          "position": 4,
+          "reasons": [
+            "exact"
+          ]
+        },
+        {
+          "position": 11,
+          "reasons": [
+            "exact"
+          ]
+        },
+        {
+          "position": 16,
+          "reasons": [
+            "exact"
+          ]
+        },
+        {
+          "position": 17,
+          "reasons": [
+            "exact"
+          ]
+        },
+        {
+          "position": 18,
+          "reasons": [
+            "exact"
+          ]
+        },
+        {
+          "position": 32,
+          "reasons": [
+            "exact"
+          ]
+        }
+      ]
+    },
+    {
+      "strategy": "retrieval",
+      "learn": {
+        "total": 20,
+        "passed": 14,
+        "criticalFailures": 0,
+        "rate": 0.7,
+        "meanMs": 0.3799999999999999,
+        "measured": 0,
+        "tokens": 0
+      },
+      "holdout": {
+        "total": 0,
+        "passed": 0,
+        "criticalFailures": 0,
+        "rate": 0,
+        "meanMs": 0,
+        "measured": 0,
+        "tokens": 0
+      },
+      "failed": [
+        {
+          "position": 3,
+          "reasons": [
+            "exact"
+          ]
+        },
+        {
+          "position": 4,
+          "reasons": [
+            "exact"
+          ]
+        },
+        {
+          "position": 11,
+          "reasons": [
+            "exact"
+          ]
+        },
+        {
+          "position": 16,
+          "reasons": [
+            "exact"
+          ]
+        },
+        {
+          "position": 17,
+          "reasons": [
+            "exact"
+          ]
+        },
+        {
+          "position": 18,
+          "reasons": [
+            "exact"
+          ]
+        }
+      ]
+    }
+  ],
+  "gate": {
+    "pass": false,
+    "blockers": [
+      "regression"
+    ],
+    "fixes": [
+      26,
+      28,
+      30
+    ],
+    "regressions": [
+      32
+    ]
+  }
+}
