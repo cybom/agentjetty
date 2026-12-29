@@ -1,0 +1,15 @@
+services:
+  agentjetty:
+    build: .
+    init: true
+    ports:
+      - "127.0.0.1:4389:4389"
+    volumes:
+      - jetty-data:/data
+    read_only: true
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+volumes:
+  jetty-data:

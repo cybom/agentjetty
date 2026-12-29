@@ -1,0 +1,17 @@
+*
+!package.json
+!LICENSE
+!bin
+!bin/**
+!src
+!src/**
+!docs
+!docs/**
+!examples
+!examples/support.json
+!examples/library.json
+!examples/support.zh-CN.json
+**/.env*
+**/*.sqlite*
+**/*.db
+**/*.jetty.json

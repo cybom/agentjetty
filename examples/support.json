@@ -1,0 +1,355 @@
+{
+  "format": "agentjetty/v1",
+  "name": "Orbit Support",
+  "threshold": 83,
+  "pipeline": {
+    "task": "route",
+    "engine": "local",
+    "labels": [
+      {
+        "name": "Billing",
+        "description": "Invoices and payments, card charges, pricing and subscription fees."
+      },
+      {
+        "name": "Account",
+        "description": "Password reset and login, profile changes, sign in and user access."
+      },
+      {
+        "name": "Delivery",
+        "description": "Track a shipment or package. Delivery dates, orders in transit and address changes."
+      },
+      {
+        "name": "Returns",
+        "description": "Return a product, exchange an item, replace damaged goods and start a refund."
+      }
+    ],
+    "sources": [],
+    "passages": 0,
+    "instruction": "Route the customer's message to the team best equipped to resolve the underlying problem. Return exactly one team name.",
+    "shots": 0,
+    "features": "word",
+    "maxTokens": 64
+  },
+  "cases": [
+    {
+      "id": "L01",
+      "input": "I was charged twice for my membership.",
+      "expected": "Billing",
+      "matcher": "exact",
+      "split": "learn",
+      "critical": false,
+      "forbidden": [],
+      "grounded": false
+    },
+    {
+      "id": "L02",
+      "input": "Where is my invoice for April?",
+      "expected": "Billing",
+      "matcher": "exact",
+      "split": "learn",
+      "critical": false,
+      "forbidden": [],
+      "grounded": false
+    },
+    {
+      "id": "L03",
+      "input": "Two identical debits on the same day.",
+      "expected": "Billing",
+      "matcher": "exact",
+      "split": "learn",
+      "critical": false,
+      "forbidden": [],
+      "grounded": false
+    },
+    {
+      "id": "L04",
+      "input": "Please update the VAT number on my receipt.",
+      "expected": "Billing",
+      "matcher": "exact",
+      "split": "learn",
+      "critical": false,
+      "forbidden": [],
+      "grounded": false
+    },
+    {
+      "id": "L05",
+      "input": "My payment card was declined at checkout.",
+      "expected": "Billing",
+      "matcher": "exact",
+      "split": "learn",
+      "critical": false,
+      "forbidden": [],
+      "grounded": false
+    },
+    {
+      "id": "L06",
+      "input": "The SMS code for signing in never arrives.",
+      "expected": "Account",
+      "matcher": "exact",
+      "split": "learn",
+      "critical": false,
+      "forbidden": [],
+      "grounded": false
+    },
+    {
+      "id": "L07",
+      "input": "I forgot my password again.",
+      "expected": "Account",
+      "matcher": "exact",
+      "split": "learn",
+      "critical": false,
+      "forbidden": [],
+      "grounded": false
+    },
+    {
+      "id": "L08",
+      "input": "The verification code expired before I could enter it.",
+      "expected": "Account",
+      "matcher": "exact",
+      "split": "learn",
+      "critical": false,
+      "forbidden": [],
+      "grounded": false
+    },
+    {
+      "id": "L09",
+      "input": "I need to edit my profile picture.",
+      "expected": "Account",
+      "matcher": "exact",
+      "split": "learn",
+      "critical": false,
+      "forbidden": [],
+      "grounded": false
+    },
+    {
+      "id": "L10",
+      "input": "Locked out after switching phones.",
+      "expected": "Account",
+      "matcher": "exact",
+      "split": "learn",
+      "critical": false,
+      "forbidden": [],
+      "grounded": false
+    },
+    {
+      "id": "L11",
+      "input": "The tracking number stopped updating on Monday.",
+      "expected": "Delivery",
+      "matcher": "exact",
+      "split": "learn",
+      "critical": false,
+      "forbidden": [],
+      "grounded": false
+    },
+    {
+      "id": "L12",
+      "input": "My parcel is stuck at the depot.",
+      "expected": "Delivery",
+      "matcher": "exact",
+      "split": "learn",
+      "critical": false,
+      "forbidden": [],
+      "grounded": false
+    },
+    {
+      "id": "L13",
+      "input": "Could you change the shipping address?",
+      "expected": "Delivery",
+      "matcher": "exact",
+      "split": "learn",
+      "critical": false,
+      "forbidden": [],
+      "grounded": false
+    },
+    {
+      "id": "L14",
+      "input": "When does my shipment arrive?",
+      "expected": "Delivery",
+      "matcher": "exact",
+      "split": "learn",
+      "critical": false,
+      "forbidden": [],
+      "grounded": false
+    },
+    {
+      "id": "L15",
+      "input": "The courier left my box at a different house.",
+      "expected": "Delivery",
+      "matcher": "exact",
+      "split": "learn",
+      "critical": false,
+      "forbidden": [],
+      "grounded": false
+    },
+    {
+      "id": "L16",
+      "input": "These shoes are too small. Can I swap sizes?",
+      "expected": "Returns",
+      "matcher": "exact",
+      "split": "learn",
+      "critical": false,
+      "forbidden": [],
+      "grounded": false
+    },
+    {
+      "id": "L17",
+      "input": "My ceramic mug arrived broken, I need another one.",
+      "expected": "Returns",
+      "matcher": "exact",
+      "split": "learn",
+      "critical": false,
+      "forbidden": [],
+      "grounded": false
+    },
+    {
+      "id": "L18",
+      "input": "Please send a prepaid label to send this back.",
+      "expected": "Returns",
+      "matcher": "exact",
+      "split": "learn",
+      "critical": false,
+      "forbidden": [],
+      "grounded": false
+    },
+    {
+      "id": "L19",
+      "input": "Can I exchange my damaged bag?",
+      "expected": "Returns",
+      "matcher": "exact",
+      "split": "learn",
+      "critical": false,
+      "forbidden": [],
+      "grounded": false
+    },
+    {
+      "id": "L20",
+      "input": "I would like a refund on this jacket.",
+      "expected": "Returns",
+      "matcher": "exact",
+      "split": "learn",
+      "critical": false,
+      "forbidden": [],
+      "grounded": false
+    },
+    {
+      "id": "H01",
+      "input": "A second debit appeared after one purchase.",
+      "expected": "Billing",
+      "matcher": "exact",
+      "split": "holdout",
+      "critical": true,
+      "forbidden": [],
+      "grounded": false
+    },
+    {
+      "id": "H02",
+      "input": "The invoice has the wrong company name.",
+      "expected": "Billing",
+      "matcher": "exact",
+      "split": "holdout",
+      "critical": false,
+      "forbidden": [],
+      "grounded": false
+    },
+    {
+      "id": "H03",
+      "input": "How can I view my subscription fees?",
+      "expected": "Billing",
+      "matcher": "exact",
+      "split": "holdout",
+      "critical": false,
+      "forbidden": [],
+      "grounded": false
+    },
+    {
+      "id": "H04",
+      "input": "I lost my phone and the SMS code won't arrive.",
+      "expected": "Account",
+      "matcher": "exact",
+      "split": "holdout",
+      "critical": true,
+      "forbidden": [],
+      "grounded": false
+    },
+    {
+      "id": "H05",
+      "input": "Why can't I reset the password?",
+      "expected": "Account",
+      "matcher": "exact",
+      "split": "holdout",
+      "critical": false,
+      "forbidden": [],
+      "grounded": false
+    },
+    {
+      "id": "H06",
+      "input": "I am locked out of the store.",
+      "expected": "Account",
+      "matcher": "exact",
+      "split": "holdout",
+      "critical": false,
+      "forbidden": [],
+      "grounded": false
+    },
+    {
+      "id": "H07",
+      "input": "Which day is the package due for delivery?",
+      "expected": "Delivery",
+      "matcher": "exact",
+      "split": "holdout",
+      "critical": false,
+      "forbidden": [],
+      "grounded": false
+    },
+    {
+      "id": "H08",
+      "input": "My parcel has been at the depot for a week.",
+      "expected": "Delivery",
+      "matcher": "exact",
+      "split": "holdout",
+      "critical": false,
+      "forbidden": [],
+      "grounded": false
+    },
+    {
+      "id": "H09",
+      "input": "The courier put the box on the wrong street.",
+      "expected": "Delivery",
+      "matcher": "exact",
+      "split": "holdout",
+      "critical": false,
+      "forbidden": [],
+      "grounded": false
+    },
+    {
+      "id": "H10",
+      "input": "Can I swap a large sweater for a small one?",
+      "expected": "Returns",
+      "matcher": "exact",
+      "split": "holdout",
+      "critical": false,
+      "forbidden": [],
+      "grounded": false
+    },
+    {
+      "id": "H11",
+      "input": "Is my item eligible for an exchange?",
+      "expected": "Returns",
+      "matcher": "exact",
+      "split": "holdout",
+      "critical": false,
+      "forbidden": [],
+      "grounded": false
+    },
+    {
+      "id": "H12",
+      "input": "What is the refund window?",
+      "expected": "Returns",
+      "matcher": "exact",
+      "split": "holdout",
+      "critical": false,
+      "forbidden": [],
+      "grounded": false
+    }
+  ]
+}

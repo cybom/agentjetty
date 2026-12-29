@@ -1,0 +1,83 @@
+{
+  "format": "agentjetty/v1",
+  "name": "Library desk",
+  "threshold": 100,
+  "pipeline": {
+    "task": "answer",
+    "engine": "local",
+    "labels": [],
+    "sources": [
+      {
+        "title": "Visitor guide",
+        "text": "The borrowing period for a library book is 21 days. A book can be renewed once.\n\nThe reading room closes at 19:00 on Friday and 17:00 on weekends.\n\nGroup study rooms can be reserved for up to 90 minutes. Use your campus email to book.\n\nDrop returned books into the self-service box by the north gate."
+      }
+    ],
+    "passages": 2,
+    "instruction": "Help library visitors. Cite the source IDs. If a detail is missing, state that it is unknown.",
+    "shots": 0,
+    "features": "hybrid",
+    "maxTokens": 280
+  },
+  "cases": [
+    {
+      "id": "L01",
+      "input": "What is the borrowing period?",
+      "expected": "21 days",
+      "matcher": "contains",
+      "split": "learn",
+      "critical": false,
+      "forbidden": [],
+      "grounded": true
+    },
+    {
+      "id": "L02",
+      "input": "When does the reading room close on Friday?",
+      "expected": "19:00",
+      "matcher": "contains",
+      "split": "learn",
+      "critical": false,
+      "forbidden": [],
+      "grounded": true
+    },
+    {
+      "id": "L03",
+      "input": "Which email should I use for study rooms?",
+      "expected": "campus email",
+      "matcher": "contains",
+      "split": "learn",
+      "critical": false,
+      "forbidden": [],
+      "grounded": true
+    },
+    {
+      "id": "H01",
+      "input": "Where is the box for returned books?",
+      "expected": "north gate",
+      "matcher": "contains",
+      "split": "holdout",
+      "critical": false,
+      "forbidden": [],
+      "grounded": true
+    },
+    {
+      "id": "H02",
+      "input": "How many minutes can I reserve a group study room?",
+      "expected": "90 minutes",
+      "matcher": "contains",
+      "split": "holdout",
+      "critical": true,
+      "forbidden": [],
+      "grounded": true
+    },
+    {
+      "id": "H03",
+      "input": "When does the reading room close on weekends?",
+      "expected": "17:00",
+      "matcher": "contains",
+      "split": "holdout",
+      "critical": false,
+      "forbidden": [],
+      "grounded": true
+    }
+  ]
+}
